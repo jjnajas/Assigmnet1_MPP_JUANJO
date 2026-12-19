@@ -1,0 +1,106 @@
+# WITHDRAW_MONEY Use Case – Main Flow
+
+## Enunciado
+
+Below is a table showing the first step in a use case description for the main flow of the Withdraw Money use case for an ATM system. Use your experience with ATM machines to help you fill out the rest of the table. The goal of the Withdraw Money use case is, of course, to withdraw money from your account, and in the Main Flow of this use case, the goal is achieved as expected.
+
+### WITHDRAW_MONEY Use Case Description: Main Flow
+
+| User Action | System Response |
+|-------------|-----------------|
+| 1. User types in PIN into main screen | 1. System checks validity of PIN and presents options to user on another screen |
+| 2. | 2. |
+| 3. | 3. |
+
+**Guidelines:**
+
+- **A.** Fill in the table, seeing through the eyes of a user of the system. The user is trying to achieve a goal (in this case, Withdraw Money). In the left column, the user initiates some action, often in response to the system’s behavior. For each user action, the system responds in some way. The table helps you break down the process into well-defined steps.
+- **B.** In each cell in the left column, limit yourself to just one user action; don’t put multiple actions in a single cell. In the right column, put the precise response the system will do for this particular flow (in this case, the Main Flow). Do not include other potential steps that “might” take place. For instance, it might be that the user’s PIN is incorrect. But for the Main Flow, the PIN is correct, so we do not mention that possibility in this table. (It would be addressed in a separate flow.)
+  **Rule of Thumb:** No branching logic should appear in a use-case description.
+- **C.** Write a user story from the perspective of an ATM user trying to withdraw money.
+
+---
+
+## Solution
+
+### Filled Table (Main Flow)
+
+| User Action                                      | System Response                                                                 |
+|--------------------------------------------------|---------------------------------------------------------------------------------|
+| 1. User types in PIN into main screen            | 1. System checks validity of PIN and presents options to user on another screen |
+| 2. User selects the Withdraw Money option        | 2. System prompts the user to enter the amount to withdraw                      |
+| 3. User enters the amount to withdraw            | 3. System dispenses the cash, updates the account balance and shows a confirmation message |
+
+### User Story (Guideline C)
+
+> **As an** ATM user,
+> **I want to** enter my PIN, select the Withdraw Money option and enter an amount,
+> **so that** I can successfully receive cash from my account.
+
+---
+
+## Exercise 2 – Use Case Diagram
+
+**Statement:**
+Create a Use Case Diagram for the ATM system. There should be **two actors** in your diagram. Use the three main use cases of a typical ATM system.
+
+### Actors
+1. **Customer** (primary actor)
+2. **Bank** (secondary actor)
+
+### Use Cases (the three use cases)
+1. Withdraw Money
+2. Deposit Money
+3. Check Balance
+
+### Use Case Diagram (Mermaid)
+
+```mermaid
+usecaseDiagram
+    actor Customer
+    actor Bank
+
+    Customer --> (Withdraw Money)
+    Customer --> (Deposit Money)
+    Customer --> (Check Balance)
+
+    (Withdraw Money) --> Bank
+    (Deposit Money) --> Bank
+    (Check Balance) --> Bank
+```
+
+## Exercise 3 – Project Management Tracking System (Class Diagram)
+
+### Enunciado
+
+The Project Management Tracking System. The following is a problem statement for building a simple project management tool. The tool would be used by a Project Manager (who would be an Actor in relation to this system), and we can assume that the final system will have a user interface which would be used by the Project Manager. Use the techniques discussed in class to create a static model – identify the classes for this system and determine the attributes that belong to each class. We will develop this example further in Lab 2. For this lab, you do not need to specify associations or operations.
+
+**Problem Description:**
+
+A Project Manager manages multiple projects. A project, before final release, is required to have a specified feature set. Associated with a project are multiple releases. A release is a functional piece of the project being developed that includes a subset of the feature set for the project and which is to be delivered on a specified date (the feature set and release date are determined by the Project Manager). When the last release is delivered, the project is considered completed.
+
+Associated with each feature for a project is a developer who is responsible for developing this feature for inclusion in the project. A developer has an id and provides, for each feature he is responsible for, the estimated time remaining to complete work on that feature. The Project Manager assigns features to developers.
+
+**Instructions:**
+Draw (by hand or using a UML tool) a class diagram to model this system. Your diagram should include all classes and attributes suggested by the problem statement. (You do **not** need to specify operations or associations. Also, you do not need to create a special class to represent the user interface.)
+
+---
+
+### Solution – Class Diagram
+
+**Identified Classes and Attributes:**
+
+| Class            | Attributes                          |
+|------------------|-------------------------------------|
+| ProjectManager   | name                                |
+| Project          | name, isCompleted                   |
+| Release          | releaseDate                         |
+| Feature          | name, estimatedTimeRemaining        |
+| Developer        | id                                  |
+### Explanation
+
+- **ProjectManager**: Manages the projects.
+- **Project**: Has a name and a completion status.
+- **Release**: Has a specific delivery date.
+- **Feature**: Has a name and the estimated time remaining to finish it.
+- **Developer**: Has an id (as mentioned in the problem).
